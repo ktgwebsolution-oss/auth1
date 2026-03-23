@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red. Passkey Auth Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="auth-stage">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span class="brand-text">Red.</span>
+        </div>
+        <div class="social-row">
+          <button class="icon-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <circle cx="17.5" cy="6.5" r="1"></circle>
+            </svg>
+          </button>
+          <button class="icon-btn icon-btn-dark" aria-label="Send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 3L10 14"></path>
+              <path d="M21 3L14 21L10 14L3 10L21 3Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="hero-grid">
+        <section class="art-panel left-panel">
+          <div class="doodle doodle-left"></div>
+          <div class="shape-stack left-stack">
+            <span class="shape shape-white"></span>
+            <span class="shape shape-yellow"></span>
+          </div>
+          <img src="assets/illustration.png" alt="Student illustration" class="illustration" />
+        </section>
+
+        <section class="form-panel">
+          <div class="panel-switcher">
+            <button class="mode-btn active" data-mode="signin">Sign In</button>
+            <button class="mode-btn" data-mode="signup">Sign Up</button>
+          </div>
+
+          <div class="card-stack">
+            <article class="auth-card active" id="signinCard">
+              <p class="eyebrow">Secure access</p>
+              <h1>Welcome back</h1>
+              <p class="subcopy">Login with email first, then unlock fingerprint or Face ID using a passkey.</p>
+
+              <form class="auth-form" id="signinForm">
+                <label class="input-wrap">
+                  <span class="input-icon">@</span>
+                  <input type="email" name="email" placeholder="Your Email" required>
+                </label>
+                <label class="input-wrap">
+                  <span class="input-icon">*</span>
+                  <input type="password" name="password" placeholder="Your Password" required>
+                </label>
+                <button type="submit" class="primary-btn">Sign In</button>
+              </form>
+
+              <div class="divider"><span>OR</span></div>
+
+              <button class="secondary-btn" id="passkeyLoginBtn">Use Fingerprint / Face ID</button>
+              <p class="helper-text">Works on supported devices through Passkeys (WebAuthn).</p>
+            </article>
+
+            <article class="auth-card" id="signupCard">
+              <p class="eyebrow">Fast onboarding</p>
+              <h1>Create account</h1>
+              <p class="subcopy">Register with email, then save this device for one-tap biometric sign in.</p>
+
+              <form class="auth-form" id="signupForm">
+                <label class="input-wrap">
+                  <span class="input-icon">👤</span>
+                  <input type="text" name="name" placeholder="Your Name" required>
+                </label>
+                <label class="input-wrap">
+                  <span class="input-icon">@</span>
+                  <input type="email" name="email" placeholder="Your Email" required>
+                </label>
+                <label class="input-wrap">
+                  <span class="input-icon">*</span>
+                  <input type="password" name="password" placeholder="Create Password" required>
+                </label>
+                <button type="submit" class="primary-btn">Create Account</button>
+              </form>
+
+              <div class="divider"><span>THEN</span></div>
+
+              <button class="secondary-btn" id="passkeyRegisterBtn">Enable Fingerprint / Face ID</button>
+              <p class="helper-text">This step stores a passkey on the current device after signup.</p>
+            </article>
+          </div>
+
+          <section class="trust-card">
+            <div>
+              <p class="trust-title">Suggested flow</p>
+              <p class="trust-copy">Email + password for backup, passkey for the smoothest return login.</p>
+            </div>
+            <div class="trust-badges">
+              <span>Session Cookie</span>
+              <span>WebAuthn</span>
+            </div>
+          </section>
+
+          <section class="status-card" id="statusCard">
+            <p class="status-label">System message</p>
+            <p id="statusText">Ready. Try signup first, then enable biometric login.</p>
+          </section>
+        </section>
+
+        <section class="art-panel right-panel">
+          <div class="shape-stack right-stack">
+            <span class="shape shape-white large"></span>
+            <span class="shape shape-yellow tall"></span>
+          </div>
+          <div class="cloud-doodle"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

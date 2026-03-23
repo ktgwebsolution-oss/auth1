@@ -1,0 +1,14 @@
+{
+  "name": "red-passkey-demo",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sample auth website with email/password + passkey biometric flow",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "^13.2.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0"
+  }
+}
